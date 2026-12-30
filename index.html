@@ -1168,8 +1168,8 @@
       </div>
 
       <h1 id="headline" class="stagger-2">Loved our call, Elsa.<br />Let’s move this <em>off-screen.</em></h1>
-      <p class="subtitle stagger-3">No deck, no agenda — just Date #1.</p>
-      <div class="pick-prompt stagger-3">✦ touch a star to choose our vibe ✦</div>
+      <p class="subtitle stagger-3">No deck, no agenda — just Date #1, this Saturday evening.</p>
+      <div class="pick-prompt stagger-3">✦ touch a star to choose our Saturday vibe ✦</div>
 
       <div class="constellation-arena" id="constellation-arena">
         <svg class="constellation-lines" viewBox="0 0 420 315" preserveAspectRatio="none" aria-hidden="true">
@@ -1210,8 +1210,8 @@
               <span class="field-val">Elsa &amp; Mukul</span>
             </div>
             <div class="ticket-field">
-              <span class="field-label">Agenda</span>
-              <span class="field-val">Zero slides</span>
+              <span class="field-label">When</span>
+              <span class="field-val" style="color:var(--gold);">This Saturday · Eve</span>
             </div>
             <div class="ticket-field full" id="ticket-vibe"></div>
           </div>
@@ -1221,7 +1221,7 @@
 
         <div class="ticket-stub">
           <p class="stub-note" id="confirm-note">
-            Consider it a deal. Screenshot your ticket and send it to Mukul — and tell me when you’re free this week.
+            Consider it a deal. Screenshot your ticket and send it to Mukul — does Saturday evening work?
           </p>
           <div class="actions-row">
             <a id="sms-cta" class="primary-cta hidden" href="#">Send ticket to Mukul →</a>
@@ -1438,10 +1438,10 @@
       `;
 
       if (CONFIG.phone.trim()) {
-        const msg = encodeURIComponent(`Date #1 ticket confirmed: ${opt.title} ${opt.emoji} — when are you thinking?`);
+        const msg = encodeURIComponent(`Date #1 ticket confirmed for Saturday evening: ${opt.title} ${opt.emoji}`);
         smsCta.href = `sms:${CONFIG.phone.trim()}?&body=${msg}`;
         smsCta.classList.remove("hidden");
-        confirmNote.textContent = "Tap below to send your ticket — or just screenshot it and tell me when you're free.";
+        confirmNote.textContent = "Tap below to send your ticket — or just screenshot it and let me know if Saturday evening works.";
       }
 
       skyPicker.classList.add("exiting");
