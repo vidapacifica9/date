@@ -330,182 +330,43 @@
     }
 
     /* =========================================================
-       STEP 2: MAIN DATE #1 CARD (Animated & Tactile)
+       STEP 2: OPEN-SKY CONSTELLATION PICKER (No Boring Modal!)
        ========================================================= */
-    .card {
+    .sky-picker {
       pointer-events: auto;
-      position: relative;
-      overflow: hidden;
       width: 100%;
-      max-width: 428px;
-      background: var(--card-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(245, 214, 155, 0.16);
-      border-radius: 26px;
-      padding: 26px 24px 24px;
-      box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.52),
-        0 0 40px rgba(243, 139, 168, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      animation: cardReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.25s ease-out;
-      transform-style: preserve-3d;
-    }
-
-    /* Subtle moving light sheen across the glass card */
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(
-        260px circle at var(--mx, 50%) var(--my, 20%),
-        rgba(245, 214, 155, 0.14),
-        rgba(243, 139, 168, 0.06) 45%,
-        transparent 75%
-      );
-      opacity: 0.9;
-      transition: opacity 0.3s ease;
-    }
-
-    /* Soft animated top border shimmer */
-    .card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -60%;
-      width: 55%;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, rgba(245, 214, 155, 0.85), rgba(243, 139, 168, 0.7), transparent);
-      animation: topShimmer 4.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes topShimmer {
-      0%   { left: -60%; opacity: 0; }
-      20%  { opacity: 1; }
-      80%  { opacity: 1; }
-      100% { left: 115%; opacity: 0; }
-    }
-
-    @keyframes cardReveal {
-      from {
-        opacity: 0;
-        transform: translateY(22px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* Staggered reveal inside the card */
-    .stagger-1 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
-    .stagger-2 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
-    .stagger-3 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
-    .stagger-4 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
-
-    /* Animated 2D -> 3D Pipeline Stage Bar */
-    .stage-track {
+      max-width: 480px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.075);
-      margin-bottom: 18px;
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.05em;
+      text-align: center;
+      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
-    .stage-node {
+    .sky-picker.exiting {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+      pointer-events: none;
+    }
+
+    .top-bar {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      color: var(--text-soft);
-    }
-
-    .stage-node.done {
-      color: var(--emerald);
-    }
-
-    .stage-node.next {
-      color: var(--gold);
-      font-weight: 500;
-    }
-
-    .stage-line {
-      position: relative;
-      flex: 1;
-      height: 2px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-    }
-
-    .stage-pulse {
-      position: absolute;
-      top: 0;
-      left: -35%;
-      width: 40%;
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, transparent, var(--emerald), var(--gold), #ffb3c6, transparent);
-      box-shadow: 0 0 10px var(--gold);
-      animation: pulseTravel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-
-    @keyframes pulseTravel {
-      0%   { left: -40%; }
-      100% { left: 110%; }
-    }
-
-    .next-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
-      animation: goldBeacon 1.8s ease-in-out infinite;
-    }
-
-    @keyframes goldBeacon {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 214, 155, 0.55); }
-      50%      { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(245, 214, 155, 0); }
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(14, 18, 36, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 214, 155, 0.2);
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       font-size: 10.5px;
       letter-spacing: 0.09em;
@@ -514,20 +375,20 @@
     }
 
     .replay-btn {
-      background: none;
-      border: none;
+      background: rgba(14, 18, 36, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--text-soft);
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 10.5px;
       cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 8px;
-      transition: color 0.2s ease, background 0.2s ease;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
     .replay-btn:hover {
       color: var(--gold);
-      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(245, 214, 155, 0.4);
     }
 
     .dot {
@@ -544,14 +405,30 @@
       50% { opacity: 0.45; transform: scale(0.85); }
     }
 
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .stagger-1 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+    .stagger-2 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .stagger-3 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both; }
+
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 500;
-      font-size: clamp(31px, 7.8vw, 39px);
-      line-height: 1.1;
+      font-size: clamp(32px, 8.2vw, 44px);
+      line-height: 1.08;
       letter-spacing: -0.01em;
       color: var(--text-main);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
     }
 
     h1 em {
@@ -570,124 +447,198 @@
 
     .subtitle {
       font-size: 14.5px;
-      line-height: 1.55;
+      line-height: 1.5;
       color: var(--text-muted);
-      margin-bottom: 24px;
+      margin-bottom: 8px;
     }
 
-    .section-label {
+    .pick-prompt {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
+      font-size: 10.5px;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--text-soft);
-      margin-bottom: 11px;
+      color: rgba(245, 214, 155, 0.72);
+      margin-bottom: 12px;
     }
 
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-btn {
+    /* Constellation Triangle Arena */
+    .constellation-arena {
       position: relative;
-      overflow: hidden;
       width: 100%;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: var(--text-main);
-      cursor: pointer;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
-      font-family: inherit;
-      opacity: 0;
-      animation: optionSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      max-width: 420px;
+      height: 315px;
+      margin: 4px auto 8px;
     }
 
-    .option-btn:nth-child(1) { animation-delay: 0.42s; }
-    .option-btn:nth-child(2) { animation-delay: 0.54s; }
-    .option-btn:nth-child(3) { animation-delay: 0.66s; }
-
-    @keyframes optionSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* Sweeping sheen across option button on hover */
-    .option-btn::after {
-      content: "";
+    .constellation-lines {
       position: absolute;
-      top: 0;
-      left: -100%;
-      width: 65%;
+      inset: 0;
+      width: 100%;
       height: 100%;
-      background: linear-gradient(105deg, transparent, rgba(245, 214, 155, 0.14), transparent);
-      transition: left 0.55s ease;
       pointer-events: none;
-    }
-
-    .option-btn:hover::after {
-      left: 130%;
-    }
-
-    .option-btn:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(245, 214, 155, 0.45);
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 18px rgba(245, 214, 155, 0.1);
-    }
-
-    .option-btn:active {
-      transform: scale(0.98);
-    }
-
-    .option-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      background: linear-gradient(145deg, rgba(245, 214, 155, 0.12), rgba(243, 139, 168, 0.08));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      flex-shrink: 0;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .option-btn:hover .option-icon {
-      transform: scale(1.08);
-      border-color: rgba(245, 214, 155, 0.35);
-    }
-
-    /* Animated mini-SVG icons inside each option card */
-    .mini-svg {
-      width: 24px;
-      height: 24px;
       overflow: visible;
     }
 
-    /* Coffee steam animation */
+    .c-line {
+      stroke: rgba(245, 214, 155, 0.28);
+      stroke-width: 1.1;
+      stroke-dasharray: 4 5;
+      animation: dashDrift 18s linear infinite;
+    }
+
+    @keyframes dashDrift {
+      to { stroke-dashoffset: -120; }
+    }
+
+    /* Floating luminous Star-Orb buttons */
+    .star-orb-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 146px;
+      padding: 6px;
+      font-family: inherit;
+      opacity: 0;
+      animation: orbReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Graceful constellation positions (top-left, top-right, bottom-center) */
+    .star-orb-btn.pos-0 { left: 25%; top: 32%; animation-delay: 0.32s; }
+    .star-orb-btn.pos-1 { left: 75%; top: 32%; animation-delay: 0.48s; }
+    .star-orb-btn.pos-2 { left: 50%; top: 77%; animation-delay: 0.64s; }
+
+    @keyframes orbReveal {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -35%) scale(0.72);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .orb-float {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      animation: gentleBob 4.6s ease-in-out infinite;
+    }
+
+    .pos-1 .orb-float { animation-delay: -1.5s; animation-duration: 5.1s; }
+    .pos-2 .orb-float { animation-delay: -2.8s; animation-duration: 4.8s; }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .orb-sphere {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 248, 232, 0.2), rgba(243, 139, 168, 0.14) 55%, rgba(16, 22, 44, 0.72) 100%);
+      border: 1px solid rgba(245, 214, 155, 0.42);
+      box-shadow:
+        0 0 28px rgba(245, 214, 155, 0.22),
+        0 0 54px rgba(243, 139, 168, 0.12),
+        inset 0 0 18px rgba(255, 245, 220, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+
+    /* Rotating delicate orbital ring around each star */
+    .orb-sphere::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 214, 155, 0.28);
+      animation: orbitSpin 16s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Tiny orbiting starlight bead */
+    .orb-sphere::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      transform-origin: 0 49px;
+      animation: orbitSpin 9s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .star-orb-btn:hover .orb-sphere {
+      transform: scale(1.13);
+      border-color: rgba(255, 232, 185, 0.85);
+      box-shadow:
+        0 0 38px rgba(245, 214, 155, 0.45),
+        0 0 70px rgba(243, 139, 168, 0.28),
+        inset 0 0 24px rgba(255, 245, 220, 0.28);
+    }
+
+    .star-orb-btn:active .orb-sphere {
+      transform: scale(0.96);
+    }
+
+    .orb-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--text-main);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+      transition: color 0.2s ease;
+    }
+
+    .star-orb-btn:hover .orb-title {
+      color: var(--gold);
+    }
+
+    .orb-desc {
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--text-soft);
+      max-width: 136px;
+    }
+
+    /* Animated mini-SVG icons inside each star orb */
+    .mini-svg {
+      width: 30px;
+      height: 30px;
+      overflow: visible;
+    }
+
     .steam-1 { animation: steamRise 2.2s ease-in-out infinite; }
     .steam-2 { animation: steamRise 2.2s ease-in-out 0.7s infinite; }
     @keyframes steamRise {
       0%   { opacity: 0; transform: translateY(3px); }
-      45%  { opacity: 0.9; }
+      45%  { opacity: 0.95; }
       100% { opacity: 0; transform: translateY(-5px); }
     }
 
-    /* Cocktail fizz bubbles */
     .fizz-1 { animation: fizzUp 2s ease-out infinite; }
     .fizz-2 { animation: fizzUp 2s ease-out 0.65s infinite; }
     .fizz-3 { animation: fizzUp 2s ease-out 1.25s infinite; }
@@ -697,114 +648,249 @@
       100% { opacity: 0; transform: translateY(-6px) scale(1.1); }
     }
 
-    /* Candlelight dinner flame flicker */
     .flame-glow {
       transform-origin: 12px 9px;
       animation: flameFlicker 1.9s ease-in-out infinite;
     }
     @keyframes flameFlicker {
       0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
-      50%      { transform: scale(1.12, 0.94) rotate(2.5deg); opacity: 1; }
+      50%      { transform: scale(1.14, 0.93) rotate(2.5deg); opacity: 1; }
     }
 
-    /* Confirmation self-drawing golden checkmark seal */
-    .seal-wrap {
+    .signature-sky {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: rgba(245, 214, 155, 0.78);
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       STEP 3: HOLOGRAPHIC 2D -> 3D GOLDEN TICKET (Boarding Pass)
+       ========================================================= */
+    .ticket-wrap {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: ticketUnfold 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes ticketUnfold {
+      from {
+        opacity: 0;
+        transform: translateY(24px) rotateX(18deg) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+
+    .golden-ticket {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(28, 31, 58, 0.86), rgba(14, 16, 34, 0.92));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(245, 214, 155, 0.42);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.58),
+        0 0 46px rgba(245, 214, 155, 0.14),
+        inset 0 1px 0 rgba(255, 248, 232, 0.25);
+      overflow: hidden;
+      transition: transform 0.22s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    /* Holographic foil sheen following pointer */
+    .golden-ticket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        280px circle at var(--tx, 50%) var(--ty, 30%),
+        rgba(245, 214, 155, 0.22),
+        rgba(243, 139, 168, 0.12) 42%,
+        transparent 74%
+      );
+      mix-blend-mode: screen;
+    }
+
+    .ticket-top {
+      padding: 22px 22px 18px;
+    }
+
+    .ticket-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
 
-    .seal-svg {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
+    .ticket-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--emerald);
     }
 
-    .seal-ring {
-      stroke-dasharray: 110;
-      stroke-dashoffset: 110;
-      animation: drawStroke 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    .ticket-route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .seal-check {
-      stroke-dasharray: 34;
-      stroke-dashoffset: 34;
-      animation: drawStroke 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-    }
-
-    @keyframes drawStroke {
-      to { stroke-dashoffset: 0; }
-    }
-
-    .option-text {
+    .route-end {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      flex: 1;
     }
 
-    .option-title {
-      font-size: 14.5px;
+    .route-end.right {
+      text-align: right;
+    }
+
+    .route-code {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--text-main);
+    }
+
+    .route-code.gold {
+      color: var(--gold);
+    }
+
+    .route-sub {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .route-bridge {
+      flex: 1;
+      position: relative;
+      height: 2px;
+      background: rgba(245, 214, 155, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .route-spark {
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--gold), #ffb3c6, transparent);
+      animation: pulseTravel 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseTravel {
+      0%   { left: -45%; }
+      100% { left: 115%; }
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+    }
+
+    .ticket-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ticket-field.full {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .field-label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .field-val {
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--text-main);
     }
 
-    .option-desc {
-      font-size: 12.5px;
-      color: var(--text-soft);
-    }
-
-    .arrow {
-      color: var(--text-soft);
-      font-size: 15px;
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .option-btn:hover .arrow {
-      transform: translateX(3px);
-      color: var(--gold);
-    }
-
-    .signature {
-      margin-top: 18px;
-      text-align: right;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 17px;
-      color: rgba(245, 214, 155, 0.78);
-    }
-
-    .confirm-box {
-      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .chosen-pill {
+    /* Perforated tear-line with circular side notches */
+    .ticket-divider {
+      position: relative;
+      height: 22px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(245, 214, 155, 0.34);
-      margin-bottom: 18px;
     }
 
-    .chosen-pill .option-icon {
-      background: rgba(245, 214, 155, 0.16);
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #101428;
+      border: 1px solid rgba(245, 214, 155, 0.32);
     }
 
-    .confirm-note {
-      font-size: 14.5px;
-      line-height: 1.6;
+    .ticket-divider::before { left: -11px; }
+    .ticket-divider::after  { right: -11px; }
+
+    .ticket-dashes {
+      width: 100%;
+      margin: 0 14px;
+      border-top: 1.5px dashed rgba(245, 214, 155, 0.28);
+    }
+
+    .ticket-stub {
+      padding: 12px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stub-note {
+      font-size: 13.5px;
+      line-height: 1.55;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      text-align: center;
     }
 
     .actions-row {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .primary-cta {
@@ -842,7 +928,7 @@
     }
 
     .ghost-btn:hover {
-      color: var(--text-main);
+      color: var(--gold);
     }
 
     .sky-hint {
@@ -1071,58 +1157,76 @@
       </div>
     </section>
 
-    <!-- STEP 2: The Date #1 Card -->
-    <section class="card hidden" id="card">
-      <div id="invite-view">
-        <div class="card-top stagger-1">
-          <div class="badge">
-            <span class="dot"></span>
-            <span>Discovery Call · Completed ✓</span>
-          </div>
-          <button type="button" class="replay-btn" id="replay-btn" title="Replay bouquet animation">↺ replay</button>
+    <!-- STEP 2: Open-Sky Constellation Star Picker (Zero Modal Box!) -->
+    <section class="sky-picker hidden" id="sky-picker">
+      <div class="top-bar stagger-1">
+        <div class="badge">
+          <span class="dot"></span>
+          <span>Discovery Call · Completed ✓</span>
         </div>
-
-        <!-- Animated 2D -> 3D stage pipeline -->
-        <div class="stage-track stagger-1" aria-label="From video call to Date 1">
-          <span class="stage-node done">✓ Video Call</span>
-          <span class="stage-line"><span class="stage-pulse"></span></span>
-          <span class="stage-node next"><span class="next-dot"></span> Date #1</span>
-        </div>
-
-        <h1 id="headline" class="stagger-2">Loved our call, Elsa.<br />Ready to move this <em>off-screen?</em></h1>
-        <p class="subtitle stagger-3">No deck, no agenda — just Date #1.</p>
-
-        <div class="section-label stagger-4">Proposed Next Step</div>
-        <div class="options" id="options-list"></div>
-
-        <div class="signature stagger-4">— Mukul</div>
+        <button type="button" class="replay-btn" id="replay-btn" title="Replay bouquet animation">↺ replay</button>
       </div>
 
-      <div id="confirm-view" class="confirm-box hidden">
-        <div class="card-top">
-          <div class="badge">
-            <span class="dot"></span>
-            <span>Next Step · Locked In ✓</span>
+      <h1 id="headline" class="stagger-2">Loved our call, Elsa.<br />Let’s move this <em>off-screen.</em></h1>
+      <p class="subtitle stagger-3">No deck, no agenda — just Date #1.</p>
+      <div class="pick-prompt stagger-3">✦ touch a star to choose our vibe ✦</div>
+
+      <div class="constellation-arena" id="constellation-arena">
+        <svg class="constellation-lines" viewBox="0 0 420 315" preserveAspectRatio="none" aria-hidden="true">
+          <line class="c-line" x1="105" y1="100" x2="315" y2="100" />
+          <line class="c-line" x1="105" y1="100" x2="210" y2="242" />
+          <line class="c-line" x1="315" y1="100" x2="210" y2="242" />
+        </svg>
+        <!-- Star orbs injected here -->
+      </div>
+
+      <div class="signature-sky stagger-3">— Mukul</div>
+    </section>
+
+    <!-- STEP 3: Holographic 2D -> 3D Golden Ticket -->
+    <section class="ticket-wrap hidden" id="ticket-wrap">
+      <div class="golden-ticket" id="golden-ticket">
+        <div class="ticket-top">
+          <div class="ticket-header">
+            <span>✦ ADMIT TWO · DATE #1</span>
+            <span class="ticket-status"><span class="dot"></span> CONFIRMED</span>
+          </div>
+
+          <div class="ticket-route">
+            <div class="route-end">
+              <span class="route-code">2D</span>
+              <span class="route-sub">Video Call</span>
+            </div>
+            <div class="route-bridge"><span class="route-spark"></span></div>
+            <div class="route-end right">
+              <span class="route-code gold">3D</span>
+              <span class="route-sub">Real Life</span>
+            </div>
+          </div>
+
+          <div class="ticket-grid">
+            <div class="ticket-field">
+              <span class="field-label">Passengers</span>
+              <span class="field-val">Elsa &amp; Mukul</span>
+            </div>
+            <div class="ticket-field">
+              <span class="field-label">Agenda</span>
+              <span class="field-val">Zero slides</span>
+            </div>
+            <div class="ticket-field full" id="ticket-vibe"></div>
           </div>
         </div>
 
-        <div class="seal-wrap">
-          <svg class="seal-svg" id="seal-svg" viewBox="0 0 40 40" fill="none">
-            <circle class="seal-ring" cx="20" cy="20" r="17" stroke="#f5d69b" stroke-width="1.8" fill="rgba(245, 214, 155, 0.1)" />
-            <path class="seal-check" d="M12.5 20.5 L17.8 25.5 L27.8 14.5" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <h1 style="margin-bottom: 0;">Consider it <em>a deal.</em></h1>
-        </div>
+        <div class="ticket-divider"><div class="ticket-dashes"></div></div>
 
-        <div class="chosen-pill" id="chosen-display"></div>
-
-        <p class="confirm-note" id="confirm-note">
-          Screenshot this and send it to me — and let me know when you're free this week.
-        </p>
-
-        <div class="actions-row">
-          <a id="sms-cta" class="primary-cta hidden" href="#">Send my pick to Mukul →</a>
-          <button type="button" class="ghost-btn" id="back-btn">← Pick a different vibe</button>
+        <div class="ticket-stub">
+          <p class="stub-note" id="confirm-note">
+            Consider it a deal. Screenshot your ticket and send it to Mukul — and tell me when you’re free this week.
+          </p>
+          <div class="actions-row">
+            <a id="sms-cta" class="primary-cta hidden" href="#">Send ticket to Mukul →</a>
+            <button type="button" class="ghost-btn" id="back-btn">← Choose a different star</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1190,17 +1294,25 @@
     };
 
     // =========================================================
-    // INTRO -> CARD TRANSITION
+    // INTRO -> CONSTELLATION PICKER -> GOLDEN TICKET
     // =========================================================
     const introScene = document.getElementById("intro-scene");
     const openNoteBtn = document.getElementById("open-note-btn");
-    const card = document.getElementById("card");
+    const skyPicker = document.getElementById("sky-picker");
+    const constellationArena = document.getElementById("constellation-arena");
+    const ticketWrap = document.getElementById("ticket-wrap");
+    const goldenTicket = document.getElementById("golden-ticket");
+    const ticketVibe = document.getElementById("ticket-vibe");
     const skyHint = document.getElementById("sky-hint");
     const replayBtn = document.getElementById("replay-btn");
     const sceneFrame = document.getElementById("scene-frame");
+    const smsCta = document.getElementById("sms-cta");
+    const confirmNote = document.getElementById("confirm-note");
+    const backBtn = document.getElementById("back-btn");
 
     let petalTimers = [];
     let ambientPetalInterval = null;
+    let cardPetalInterval = null;
 
     function clearPetalTimers() {
       petalTimers.forEach((id) => clearTimeout(id));
@@ -1211,18 +1323,15 @@
       }
     }
 
-    // Lush floating rose petals & warm sparkles timed to the bouquet handoff
     function scheduleBouquetMagic() {
       clearPetalTimers();
 
-      // Gentle petals as Mukul lifts the bouquet
       petalTimers.push(setTimeout(() => {
         if (introScene.classList.contains("hidden")) return;
         const rect = sceneFrame.getBoundingClientRect();
         spawnPetals(rect.left + rect.width * 0.47, rect.top + rect.height * 0.45, 8);
       }, 1750));
 
-      // Full romantic bloom of rose petals + sparkles right when Elsa receives the bouquet
       petalTimers.push(setTimeout(() => {
         if (introScene.classList.contains("hidden")) return;
         const rect = sceneFrame.getBoundingClientRect();
@@ -1231,7 +1340,6 @@
         spawnBurst(x, y, 28, true);
         spawnPetals(x, y, 18);
 
-        // Keep 1-2 soft petals drifting across the moonlit sky
         ambientPetalInterval = setInterval(() => {
           if (introScene.classList.contains("hidden")) return;
           const r = sceneFrame.getBoundingClientRect();
@@ -1240,45 +1348,43 @@
       }, 3150));
     }
 
-    // Subtle 3D tilt + specular sheen following pointer on the glass card
-    card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty("--mx", `${x}px`);
-      card.style.setProperty("--my", `${y}px`);
-      const rx = ((y / rect.height) - 0.5) * -5;
-      const ry = ((x / rect.width) - 0.5) * 5;
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-    });
-
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
-    });
-
-    // Keep gentle petals drifting across Step 2 as well
-    let cardPetalInterval = null;
-    function startCardAmbientPetals() {
+    function startAmbientSkyPetals() {
       if (cardPetalInterval) clearInterval(cardPetalInterval);
       cardPetalInterval = setInterval(() => {
-        if (card.classList.contains("hidden")) return;
-        spawnPetals(Math.random() * width, height * (0.2 + Math.random() * 0.5), 1);
-      }, 2200);
+        if (skyPicker.classList.contains("hidden") && ticketWrap.classList.contains("hidden")) return;
+        spawnPetals(Math.random() * width, height * (0.18 + Math.random() * 0.55), 1);
+      }, 2100);
     }
+
+    // Holographic 3D tilt + foil sheen on the Golden Ticket
+    goldenTicket.addEventListener("pointermove", (e) => {
+      const rect = goldenTicket.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      goldenTicket.style.setProperty("--tx", `${x}px`);
+      goldenTicket.style.setProperty("--ty", `${y}px`);
+      const rx = ((y / rect.height) - 0.5) * -8;
+      const ry = ((x / rect.width) - 0.5) * 8;
+      goldenTicket.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+
+    goldenTicket.addEventListener("pointerleave", () => {
+      goldenTicket.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+    });
 
     openNoteBtn.addEventListener("click", (e) => {
       const cx = e.clientX || window.innerWidth / 2;
       const cy = e.clientY || window.innerHeight / 2;
-      spawnBurst(cx, cy, 22, true);
-      spawnPetals(cx, cy, 10);
+      spawnBurst(cx, cy, 24, true);
+      spawnPetals(cx, cy, 12);
       introScene.classList.add("exiting");
       setTimeout(() => {
         introScene.classList.add("hidden");
         introScene.classList.remove("exiting");
-        card.classList.remove("hidden");
+        skyPicker.classList.remove("hidden");
         skyHint.classList.remove("hidden");
-        startCardAmbientPetals();
-      }, 600);
+        startAmbientSkyPetals();
+      }, 580);
     });
 
     replayBtn.addEventListener("click", () => {
@@ -1286,7 +1392,8 @@
         clearInterval(cardPetalInterval);
         cardPetalInterval = null;
       }
-      card.classList.add("hidden");
+      skyPicker.classList.add("hidden");
+      ticketWrap.classList.add("hidden");
       skyHint.classList.add("hidden");
       const svg = sceneFrame.querySelector("svg");
       const clone = svg.cloneNode(true);
@@ -1295,72 +1402,59 @@
       scheduleBouquetMagic();
     });
 
-    // =========================================================
-    // DATE #1 OPTIONS & CONFIRMATION
-    // =========================================================
-    const inviteView = document.getElementById("invite-view");
-    const confirmView = document.getElementById("confirm-view");
-    const optionsList = document.getElementById("options-list");
-    const chosenDisplay = document.getElementById("chosen-display");
-    const smsCta = document.getElementById("sms-cta");
-    const confirmNote = document.getElementById("confirm-note");
-    const backBtn = document.getElementById("back-btn");
-
-    CONFIG.options.forEach((opt) => {
+    // Build the 3 floating Constellation Star-Orbs
+    CONFIG.options.forEach((opt, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "option-btn";
+      btn.className = `star-orb-btn pos-${idx}`;
       const iconMarkup = ANIMATED_ICONS[opt.iconKey] || opt.emoji;
       btn.innerHTML = `
-        <span class="option-icon">${iconMarkup}</span>
-        <span class="option-text">
-          <span class="option-title">${opt.title}</span>
-          <span class="option-desc">${opt.desc}</span>
+        <span class="orb-float">
+          <span class="orb-sphere">${iconMarkup}</span>
+          <span class="orb-title">${opt.title}</span>
+          <span class="orb-desc">${opt.desc}</span>
         </span>
-        <span class="arrow">→</span>
       `;
       btn.addEventListener("click", (e) => {
         const rect = btn.getBoundingClientRect();
         const cx = e.clientX || rect.left + rect.width / 2;
         const cy = e.clientY || rect.top + rect.height / 2;
-        spawnBurst(cx, cy, 34, true);
-        spawnPetals(cx, cy, 14);
-        showConfirmation(opt);
+        ripples.push({ x: cx, y: cy, r: 6, maxR: 90, life: 1 });
+        spawnBurst(cx, cy, 38, true);
+        spawnPetals(cx, cy, 16);
+        showTicket(opt);
       });
-      optionsList.appendChild(btn);
+      constellationArena.appendChild(btn);
     });
 
-    function showConfirmation(opt) {
+    function showTicket(opt) {
       const iconMarkup = ANIMATED_ICONS[opt.iconKey] || opt.emoji;
-      chosenDisplay.innerHTML = `
-        <span class="option-icon">${iconMarkup}</span>
-        <span class="option-text">
-          <span class="option-title">${opt.title}</span>
-          <span class="option-desc">${opt.desc}</span>
+      ticketVibe.innerHTML = `
+        <span style="display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(245,214,155,0.12);border:1px solid rgba(245,214,155,0.3);flex-shrink:0;">${iconMarkup}</span>
+        <span style="display:flex;flex-direction:column;gap:2px;">
+          <span class="field-label">Selected Vibe</span>
+          <span class="field-val" style="color:var(--gold);">${opt.title}</span>
         </span>
       `;
 
-      // Replay the self-drawing checkmark animation each time she confirms
-      const sealSvg = document.getElementById("seal-svg");
-      if (sealSvg) {
-        const clone = sealSvg.cloneNode(true);
-        sealSvg.parentNode.replaceChild(clone, sealSvg);
-      }
-
       if (CONFIG.phone.trim()) {
-        const msg = encodeURIComponent(`Date #1 locked in: ${opt.title} ${opt.emoji} — when are you thinking?`);
+        const msg = encodeURIComponent(`Date #1 ticket confirmed: ${opt.title} ${opt.emoji} — when are you thinking?`);
         smsCta.href = `sms:${CONFIG.phone.trim()}?&body=${msg}`;
         smsCta.classList.remove("hidden");
-        confirmNote.textContent = "Tap below to send your pick — or just screenshot this and tell me when you're free.";
+        confirmNote.textContent = "Tap below to send your ticket — or just screenshot it and tell me when you're free.";
       }
 
-      inviteView.classList.add("hidden");
-      confirmView.classList.remove("hidden");
+      skyPicker.classList.add("exiting");
+      setTimeout(() => {
+        skyPicker.classList.add("hidden");
+        skyPicker.classList.remove("exiting");
+        ticketWrap.classList.remove("hidden");
+      }, 420);
     }
 
     backBtn.addEventListener("click", () => {
-      confirmView.classList.add("hidden");
-      inviteView.classList.remove("hidden");
+      ticketWrap.classList.add("hidden");
+      skyPicker.classList.remove("hidden");
     });
 
     // =========================================================
