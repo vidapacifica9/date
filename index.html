@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Elsa ✨</title>
+  <meta name="description" content="A little note from Mukul — no deck, no agenda." />
+  <meta property="og:title" content="For Elsa ✨" />
+  <meta property="og:description" content="A little note from Mukul." />
+  <meta name="theme-color" content="#070b16" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #050711;
+      --bg-mid: #0d1328;
+      --bg-bot: #1e1936;
+      --card-bg: rgba(14, 18, 36, 0.66);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --text-main: #f8f4ee;
+      --text-muted: rgba(238, 232, 224, 0.74);
+      --text-soft: rgba(238, 232, 224, 0.48);
+      --gold: #f5d69b;
+      --gold-soft: rgba(245, 214, 155, 0.16);
+      --rose: #f38ba8;
+      --emerald: #6ee7b7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: radial-gradient(130% 95% at 50% 92%, #2f1e3f 0%, #141730 48%, #050712 100%);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(52% 42% at 50% 24%, rgba(255, 232, 192, 0.14), transparent 70%),
+        radial-gradient(60% 45% at 78% 84%, rgba(245, 214, 155, 0.12), transparent 70%),
+        radial-gradient(52% 42% at 50% 52%, rgba(243, 139, 168, 0.13), transparent 72%);
+    }
+
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      touch-action: manipulation;
+      cursor: crosshair;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) 18px max(26px, env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       CINEMATIC BOUQUET INTRO (Mukul -> Elsa)
+       ========================================================= */
+    .intro-scene {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .intro-scene.exiting {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .scene-frame {
+      width: 100%;
+      max-width: 430px;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .scene-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Soft moon glow breathing */
+    .moon-aura {
+      transform-origin: 210px 66px;
+      animation: moonBreathe 6s ease-in-out infinite;
+    }
+    @keyframes moonBreathe {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 0.96; transform: scale(1.06); }
+    }
+
+    /* Gentle meadow grass sway */
+    .meadow-sway {
+      transform-origin: 210px 218px;
+      animation: meadowBreeze 5.2s ease-in-out infinite;
+    }
+    @keyframes meadowBreeze {
+      0%, 100% { transform: skewX(0deg); }
+      50% { transform: skewX(2.4deg); }
+    }
+
+    /* Mukul glides smoothly in from the left & leans slightly forward */
+    .fig-mukul {
+      opacity: 0;
+      transform: translateX(-28px);
+      animation:
+        mukulEnter 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
+        mukulLean 1.3s cubic-bezier(0.37, 0, 0.25, 1) 1.5s forwards;
+      transform-origin: 146px 212px;
+    }
+    @keyframes mukulEnter {
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes mukulLean {
+      0% { transform: translateX(0) rotate(0deg); }
+      100% { transform: translateX(5px) rotate(2.2deg); }
+    }
+
+    /* Elsa glides in from the right & leans gently toward Mukul */
+    .fig-elsa {
+      opacity: 0;
+      transform: translateX(28px);
+      animation:
+        elsaEnter 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards,
+        elsaLean 1.2s cubic-bezier(0.37, 0, 0.25, 1) 2.25s forwards;
+      transform-origin: 274px 212px;
+    }
+    @keyframes elsaEnter {
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes elsaLean {
+      0% { transform: translateX(0) rotate(0deg); }
+      100% { transform: translateX(-5px) rotate(-1.8deg); }
+    }
+
+    /* Elsa's hair gently swaying in the night breeze */
+    .elsa-hair {
+      transform-origin: 274px 92px;
+      animation: hairSway 4.2s ease-in-out infinite;
+    }
+    @keyframes hairSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.6deg); }
+    }
+
+    /* Mukul's arm offering the bouquet */
+    .mukul-arm {
+      transform-origin: 151px 120px;
+      transform: rotate(20deg);
+      animation: offerBouquet 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+    }
+    @keyframes offerBouquet {
+      0%   { transform: rotate(20deg); }
+      70%  { transform: rotate(-6deg); }
+      100% { transform: rotate(-3deg); }
+    }
+
+    /* Elsa's arm lifting gracefully to receive */
+    .elsa-arm {
+      transform-origin: 268px 122px;
+      transform: rotate(-28deg);
+      animation: receiveBouquet 1.35s cubic-bezier(0.22, 1, 0.36, 1) 2.25s forwards;
+    }
+    @keyframes receiveBouquet {
+      0%   { transform: rotate(-28deg); }
+      75%  { transform: rotate(5deg); }
+      100% { transform: rotate(2deg); }
+    }
+
+    /* Lush bouquet choreography: appears -> offered -> glides into Elsa's hands -> soft float */
+    .bouquet-group {
+      transform-origin: 190px 130px;
+      opacity: 0;
+      transform: translate(-22px, 14px) scale(0.75) rotate(-16deg);
+      animation:
+        bouquetAppear 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards,
+        bouquetOffer 1.25s cubic-bezier(0.25, 0.9, 0.3, 1) 1.45s forwards,
+        bouquetPass 1.15s cubic-bezier(0.4, 0, 0.2, 1) 2.65s forwards,
+        bouquetSettle 3.8s ease-in-out 3.8s infinite;
+    }
+    @keyframes bouquetAppear {
+      to { opacity: 1; transform: translate(-14px, 10px) scale(0.92) rotate(-10deg); }
+    }
+    @keyframes bouquetOffer {
+      0%   { transform: translate(-14px, 10px) scale(0.92) rotate(-10deg); }
+      100% { transform: translate(6px, -4px) scale(1) rotate(3deg); }
+    }
+    @keyframes bouquetPass {
+      0%   { transform: translate(6px, -4px) scale(1) rotate(3deg); }
+      100% { transform: translate(31px, -3px) scale(1.06) rotate(13deg); }
+    }
+    @keyframes bouquetSettle {
+      0%, 100% { transform: translate(31px, -3px) scale(1.06) rotate(13deg); }
+      50%      { transform: translate(31px, -6px) scale(1.07) rotate(11.5deg); }
+    }
+
+    /* Warm romantic light bloom at handoff */
+    .handoff-halo {
+      transform-origin: 222px 112px;
+      opacity: 0;
+      transform: scale(0.25);
+      animation: handoffGlow 2s cubic-bezier(0.22, 1, 0.36, 1) 3.15s forwards;
+    }
+    @keyframes handoffGlow {
+      0%   { opacity: 0; transform: scale(0.25); }
+      45%  { opacity: 1; transform: scale(1.22); }
+      100% { opacity: 0.65; transform: scale(1); }
+    }
+
+    /* Delicate heart constellation shimmering gently above the full moon after handoff */
+    .sky-heart {
+      opacity: 0;
+      transform-origin: 210px 26px;
+      transform: scale(0.75) translateY(8px);
+      animation: heartRise 1.6s cubic-bezier(0.22, 1, 0.36, 1) 3.35s forwards;
+    }
+    @keyframes heartRise {
+      0%   { opacity: 0; transform: scale(0.75) translateY(8px); }
+      65%  { opacity: 0.85; transform: scale(1.04) translateY(0); }
+      100% { opacity: 0.62; transform: scale(1) translateY(0); }
+    }
+
+    .name-tag {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      fill: rgba(245, 214, 155, 0.88);
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeSimple 1.1s ease 1s forwards;
+    }
+    @keyframes fadeSimple {
+      to { opacity: 1; }
+    }
+
+    .intro-caption {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 3.5s forwards;
+    }
+
+    .intro-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(30px, 7.8vw, 38px);
+      line-height: 1.14;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .intro-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .intro-sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .continue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(245, 214, 155, 0.18), rgba(243, 139, 168, 0.14));
+      border: 1px solid rgba(245, 214, 155, 0.45);
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32), 0 0 26px rgba(243, 139, 168, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .continue-btn:hover {
+      background: linear-gradient(135deg, rgba(245, 214, 155, 0.26), rgba(243, 139, 168, 0.22));
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), 0 0 32px rgba(245, 214, 155, 0.24);
+    }
+
+    .continue-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================
+       STEP 2: MAIN DATE #1 CARD (Animated & Tactile)
+       ========================================================= */
+    .card {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 428px;
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(245, 214, 155, 0.16);
+      border-radius: 26px;
+      padding: 26px 24px 24px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.52),
+        0 0 40px rgba(243, 139, 168, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      animation: cardReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.25s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    /* Subtle moving light sheen across the glass card */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 20%),
+        rgba(245, 214, 155, 0.14),
+        rgba(243, 139, 168, 0.06) 45%,
+        transparent 75%
+      );
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Soft animated top border shimmer */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 55%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(245, 214, 155, 0.85), rgba(243, 139, 168, 0.7), transparent);
+      animation: topShimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes topShimmer {
+      0%   { left: -60%; opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { left: 115%; opacity: 0; }
+    }
+
+    @keyframes cardReveal {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Staggered reveal inside the card */
+    .stagger-1 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+    .stagger-2 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+    .stagger-3 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+    .stagger-4 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+
+    /* Animated 2D -> 3D Pipeline Stage Bar */
+    .stage-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      margin-bottom: 18px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+    }
+
+    .stage-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      color: var(--text-soft);
+    }
+
+    .stage-node.done {
+      color: var(--emerald);
+    }
+
+    .stage-node.next {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .stage-line {
+      position: relative;
+      flex: 1;
+      height: 2px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .stage-pulse {
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 40%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--emerald), var(--gold), #ffb3c6, transparent);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pulseTravel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes pulseTravel {
+      0%   { left: -40%; }
+      100% { left: 110%; }
+    }
+
+    .next-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      animation: goldBeacon 1.8s ease-in-out infinite;
+    }
+
+    @keyframes goldBeacon {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 214, 155, 0.55); }
+      50%      { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(245, 214, 155, 0); }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .replay-btn {
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.5px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(31px, 7.8vw, 39px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    h1 em {
+      font-style: italic;
+      background: linear-gradient(110deg, #f5d69b 15%, #fff5e1 45%, #ffb3c6 72%, #f5d69b 95%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 5.5s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      to { background-position: 220% center; }
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 11px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      font-family: inherit;
+      opacity: 0;
+      animation: optionSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .option-btn:nth-child(1) { animation-delay: 0.42s; }
+    .option-btn:nth-child(2) { animation-delay: 0.54s; }
+    .option-btn:nth-child(3) { animation-delay: 0.66s; }
+
+    @keyframes optionSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Sweeping sheen across option button on hover */
+    .option-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(245, 214, 155, 0.14), transparent);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .option-btn:hover::after {
+      left: 130%;
+    }
+
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(245, 214, 155, 0.45);
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 18px rgba(245, 214, 155, 0.1);
+    }
+
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+
+    .option-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: linear-gradient(145deg, rgba(245, 214, 155, 0.12), rgba(243, 139, 168, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .option-btn:hover .option-icon {
+      transform: scale(1.08);
+      border-color: rgba(245, 214, 155, 0.35);
+    }
+
+    /* Animated mini-SVG icons inside each option card */
+    .mini-svg {
+      width: 24px;
+      height: 24px;
+      overflow: visible;
+    }
+
+    /* Coffee steam animation */
+    .steam-1 { animation: steamRise 2.2s ease-in-out infinite; }
+    .steam-2 { animation: steamRise 2.2s ease-in-out 0.7s infinite; }
+    @keyframes steamRise {
+      0%   { opacity: 0; transform: translateY(3px); }
+      45%  { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-5px); }
+    }
+
+    /* Cocktail fizz bubbles */
+    .fizz-1 { animation: fizzUp 2s ease-out infinite; }
+    .fizz-2 { animation: fizzUp 2s ease-out 0.65s infinite; }
+    .fizz-3 { animation: fizzUp 2s ease-out 1.25s infinite; }
+    @keyframes fizzUp {
+      0%   { opacity: 0; transform: translateY(4px) scale(0.6); }
+      35%  { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-6px) scale(1.1); }
+    }
+
+    /* Candlelight dinner flame flicker */
+    .flame-glow {
+      transform-origin: 12px 9px;
+      animation: flameFlicker 1.9s ease-in-out infinite;
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50%      { transform: scale(1.12, 0.94) rotate(2.5deg); opacity: 1; }
+    }
+
+    /* Confirmation self-drawing golden checkmark seal */
+    .seal-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .seal-svg {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .seal-ring {
+      stroke-dasharray: 110;
+      stroke-dashoffset: 110;
+      animation: drawStroke 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .seal-check {
+      stroke-dasharray: 34;
+      stroke-dashoffset: 34;
+      animation: drawStroke 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .option-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .option-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .option-desc {
+      font-size: 12.5px;
+      color: var(--text-soft);
+    }
+
+    .arrow {
+      color: var(--text-soft);
+      font-size: 15px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .option-btn:hover .arrow {
+      transform: translateX(3px);
+      color: var(--gold);
+    }
+
+    .signature {
+      margin-top: 18px;
+      text-align: right;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      color: rgba(245, 214, 155, 0.78);
+    }
+
+    .confirm-box {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .chosen-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 214, 155, 0.34);
+      margin-bottom: 18px;
+    }
+
+    .chosen-pill .option-icon {
+      background: rgba(245, 214, 155, 0.16);
+    }
+
+    .confirm-note {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--gold);
+      color: #0b1020;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .primary-cta:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .ghost-btn {
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .ghost-btn:hover {
+      color: var(--text-main);
+    }
+
+    .sky-hint {
+      pointer-events: none;
+      margin-top: 18px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(235, 232, 224, 0.42);
+      transition: opacity 0.8s ease;
+      text-align: center;
+    }
+
+    .sky-hint.faded {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <canvas id="sky" aria-label="Interactive night sky with drifting rose petals"></canvas>
+
+  <main class="stage">
+    <!-- STEP 1: Mukul giving a lush bouquet to Elsa under the moonlight -->
+    <section class="intro-scene" id="intro-scene" aria-label="Mukul giving a bouquet to Elsa">
+      <div class="scene-frame" id="scene-frame">
+        <svg class="scene-svg" viewBox="0 0 420 262" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff3d6" stop-opacity="0.34" />
+              <stop offset="40%" stop-color="#f5d69b" stop-opacity="0.14" />
+              <stop offset="72%" stop-color="#f38ba8" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#f5d69b" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="moonLitGrad" cx="35%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#fffdf5" />
+              <stop offset="55%" stop-color="#fae4b8" />
+              <stop offset="100%" stop-color="#e3be84" />
+            </radialGradient>
+            <mask id="crescentMask">
+              <rect x="170" y="26" width="80" height="80" fill="black" />
+              <circle cx="210" cy="66" r="27" fill="white" />
+              <!-- Offset shadow circle carves a romantic ~55% glowing crescent/gibbous moon -->
+              <circle cx="224" cy="60" r="25" fill="black" />
+            </mask>
+            <linearGradient id="moonBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#fff2d6" stop-opacity="0.11" />
+              <stop offset="65%" stop-color="#f38ba8" stop-opacity="0.045" />
+              <stop offset="100%" stop-color="#f5d69b" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="handoffLight" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffb3c6" stop-opacity="0.58" />
+              <stop offset="42%" stop-color="#f5d69b" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#f5d69b" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#191b35" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#090c1a" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="rimLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f5d69b" stop-opacity="0" />
+              <stop offset="50%" stop-color="#f5d69b" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#f5d69b" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="silFill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1d2544" />
+              <stop offset="100%" stop-color="#0b1022" />
+            </linearGradient>
+            <linearGradient id="wrapPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5e6d3" />
+              <stop offset="100%" stop-color="#c9a882" />
+            </linearGradient>
+            <linearGradient id="roseDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff8fab" />
+              <stop offset="55%" stop-color="#e54b76" />
+              <stop offset="100%" stop-color="#9e2a4f" />
+            </linearGradient>
+            <linearGradient id="roseBlush" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffd6e0" />
+              <stop offset="60%" stop-color="#f48fb1" />
+              <stop offset="100%" stop-color="#c95079" />
+            </linearGradient>
+            <linearGradient id="roseChampagne" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff1d6" />
+              <stop offset="60%" stop-color="#f5cf93" />
+              <stop offset="100%" stop-color="#d49a6a" />
+            </linearGradient>
+          </defs>
+
+          <!-- Soft moonlight beam washing down over Mukul & Elsa -->
+          <path d="M178 66 L112 224 L308 224 L242 66 Z" fill="url(#moonBeam)" />
+
+          <!-- Delicate glowing crescent moon with subtle earthshine -->
+          <g class="moon-aura">
+            <circle cx="210" cy="66" r="78" fill="url(#moonHalo)" />
+          </g>
+          <g>
+            <!-- Faint dark-side earthshine orb -->
+            <circle cx="210" cy="66" r="27" fill="#1e2444" opacity="0.45" stroke="#f5d69b" stroke-opacity="0.14" stroke-width="0.8" />
+            <!-- Softly lit crescent face -->
+            <circle cx="210" cy="66" r="27" fill="url(#moonLitGrad)" mask="url(#crescentMask)" />
+            <!-- Subtle crater texture on lit side -->
+            <circle cx="195" cy="68" r="4.5" fill="#d4aa75" opacity="0.18" mask="url(#crescentMask)" />
+            <circle cx="201" cy="80" r="3.2" fill="#d4aa75" opacity="0.15" mask="url(#crescentMask)" />
+          </g>
+
+          <!-- Subtle shimmering heart constellation just above the full moon -->
+          <g class="sky-heart">
+            <path d="M210 34 C210 34 198 25.5 198 18.5 C198 14.5 201 12 204.5 12 C207 12 209 13.6 210 15.6 C211 13.6 213 12 215.5 12 C219 12 222 14.5 222 18.5 C222 25.5 210 34 210 34 Z"
+              stroke="#fff0d4" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="2 2.4" fill="rgba(243, 139, 168, 0.16)" />
+            <circle cx="210" cy="15.6" r="1.4" fill="#fffaf0" />
+            <circle cx="198" cy="18.5" r="1.3" fill="#ffb3c6" />
+            <circle cx="222" cy="18.5" r="1.3" fill="#ffb3c6" />
+            <circle cx="210" cy="34" r="1.5" fill="#f5d69b" />
+          </g>
+
+          <!-- Soft moonlit meadow horizon + swaying wildflowers -->
+          <path d="M16 226 Q210 198 404 226 L404 256 L16 256 Z" fill="url(#hillGrad)" />
+          <path d="M24 225 Q210 197 396 225" stroke="url(#rimLine)" stroke-width="1.5" stroke-linecap="round" />
+          <g class="meadow-sway" opacity="0.65">
+            <path d="M68 220 Q65 211 62 205 M74 219 Q76 210 80 206 M96 216 Q93 207 90 202" stroke="#f5d69b" stroke-opacity="0.38" stroke-width="1.1" stroke-linecap="round" />
+            <circle cx="62" cy="204" r="1.6" fill="#ffb3c6" />
+            <circle cx="90" cy="201" r="1.4" fill="#f5d69b" />
+            <path d="M324 216 Q327 207 331 202 M344 219 Q342 210 339 205 M356 220 Q360 212 363 207" stroke="#f5d69b" stroke-opacity="0.38" stroke-width="1.1" stroke-linecap="round" />
+            <circle cx="331" cy="201" r="1.6" fill="#ffb3c6" />
+            <circle cx="363" cy="206" r="1.4" fill="#f5d69b" />
+          </g>
+
+          <!-- Warm light wash when Elsa receives the bouquet -->
+          <circle class="handoff-halo" cx="222" cy="116" r="62" fill="url(#handoffLight)" />
+
+          <!-- MUKUL (Left, graceful moonlit silhouette facing right) -->
+          <g class="fig-mukul">
+            <!-- Head & hair contour -->
+            <circle cx="144" cy="91" r="13.5" fill="url(#silFill)" stroke="#f5d69b" stroke-opacity="0.62" stroke-width="1.35" />
+            <path d="M131 89 C130 77 142 72 153 77 C157 79 158 83 157 87 C152 82 143 82 136 87 Z" fill="#f5d69b" opacity="0.22" />
+            <!-- Neck & tailored coat torso -->
+            <path d="M133 111 C138 106 151 106 156 112 L162 156 C158 161 141 162 131 157 Z"
+              fill="url(#silFill)" stroke="#f5d69b" stroke-opacity="0.58" stroke-width="1.35" stroke-linejoin="round" />
+            <!-- Natural staggered legs -->
+            <path d="M140 159 L135 212 M152 159 L157 212" stroke="url(#silFill)" stroke-width="8.5" stroke-linecap="round" />
+            <path d="M140 159 L135 212 M152 159 L157 212" stroke="#f5d69b" stroke-opacity="0.5" stroke-width="1.35" stroke-linecap="round" />
+            <!-- Offering arm -->
+            <g class="mukul-arm">
+              <path d="M151 119 Q170 132 192 124" stroke="url(#silFill)" stroke-width="7.5" stroke-linecap="round" />
+              <path d="M151 119 Q170 132 192 124" stroke="#f5d69b" stroke-opacity="0.78" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="193" cy="124" r="3" fill="#f5d69b" opacity="0.9" />
+            </g>
+          </g>
+
+          <!-- ELSA (Right, graceful moonlit silhouette facing left) -->
+          <g class="fig-elsa">
+            <!-- Soft flowing wavy hair -->
+            <g class="elsa-hair">
+              <path d="M276 78 C291 79 299 95 294 117 C291 128 286 136 280 140 C277 128 279 114 274 102 Z"
+                fill="url(#silFill)" stroke="#f5d69b" stroke-opacity="0.52" stroke-width="1.25" />
+            </g>
+            <!-- Head -->
+            <circle cx="274" cy="94" r="13" fill="url(#silFill)" stroke="#f5d69b" stroke-opacity="0.65" stroke-width="1.35" />
+            <!-- Flowing dress / coat silhouette -->
+            <path d="M264 113 C268 108 279 108 283 114 L295 176 C283 183 263 183 252 176 Z"
+              fill="url(#silFill)" stroke="#f5d69b" stroke-opacity="0.58" stroke-width="1.35" stroke-linejoin="round" />
+            <!-- Graceful legs -->
+            <path d="M268 180 L266 212 M278 180 L280 212" stroke="#f5d69b" stroke-opacity="0.55" stroke-width="2.1" stroke-linecap="round" />
+            <!-- Receiving arm -->
+            <g class="elsa-arm">
+              <path d="M268 122 Q248 134 226 124" stroke="url(#silFill)" stroke-width="6.8" stroke-linecap="round" />
+              <path d="M268 122 Q248 134 226 124" stroke="#f5d69b" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="225" cy="124" r="2.8" fill="#f5d69b" opacity="0.9" />
+            </g>
+          </g>
+
+          <!-- THE LUSH ROMANTIC BOUQUET (glides smoothly from Mukul to Elsa) -->
+          <g class="bouquet-group">
+            <!-- Greenery / eucalyptus sprigs -->
+            <path d="M188 126 Q172 108 175 96 Q184 104 188 126 Z" fill="#52b788" opacity="0.82" />
+            <path d="M194 126 Q214 108 214 97 Q203 105 194 126 Z" fill="#52b788" opacity="0.82" />
+            <path d="M191 124 Q188 100 194 90 Q198 102 191 124 Z" fill="#74c69d" opacity="0.78" />
+
+            <!-- Soft parchment paper wrap cone -->
+            <path d="M178 118 L205 119 L190 148 Z" fill="url(#wrapPaper)" stroke="#fff5e6" stroke-opacity="0.45" stroke-width="0.9" stroke-linejoin="round" />
+            <path d="M181 120 L190 148 L196 121 Z" fill="rgba(165, 122, 86, 0.28)" />
+
+            <!-- Lush cluster of 7 layered roses (crimson, blush, champagne) -->
+            <!-- Outer roses -->
+            <circle cx="179" cy="109" r="6.8" fill="url(#roseBlush)" />
+            <circle cx="205" cy="110" r="6.8" fill="url(#roseChampagne)" />
+            <circle cx="185" cy="99" r="7.2" fill="url(#roseDeep)" />
+            <circle cx="199" cy="99" r="7.0" fill="url(#roseBlush)" />
+            <!-- Center hero roses -->
+            <circle cx="192" cy="107" r="8.2" fill="url(#roseDeep)" />
+            <circle cx="185" cy="114" r="6.2" fill="url(#roseChampagne)" />
+            <circle cx="199" cy="114" r="6.2" fill="url(#roseDeep)" />
+
+            <!-- Inner rose petal swirls for texture -->
+            <path d="M188 106 C190 102 195 102 196 106 C194 109 190 109 188 106 Z" fill="#ffd6e0" opacity="0.75" />
+            <path d="M182 98 C184 95 188 95 189 98" stroke="#ffe5ec" stroke-width="1" stroke-linecap="round" opacity="0.75" />
+            <path d="M196 98 C198 95 202 95 203 98" stroke="#fff0f3" stroke-width="1" stroke-linecap="round" opacity="0.75" />
+
+            <!-- Tiny glowing baby's-breath sparkles -->
+            <circle cx="175" cy="102" r="1.4" fill="#fff8eb" opacity="0.95" />
+            <circle cx="209" cy="103" r="1.4" fill="#fff8eb" opacity="0.95" />
+            <circle cx="192" cy="92" r="1.6" fill="#fff8eb" opacity="0.95" />
+            <circle cx="181" cy="116" r="1.2" fill="#fff8eb" opacity="0.9" />
+            <circle cx="204" cy="116" r="1.2" fill="#fff8eb" opacity="0.9" />
+
+            <!-- Rose-silk ribbon bow & trailing tails -->
+            <path d="M185 131 Q191 134 197 131" stroke="#f38ba8" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M191 132 Q184 138 182 144 M191 132 Q196 139 199 145" stroke="#f38ba8" stroke-width="1.35" stroke-linecap="round" opacity="0.88" />
+            <circle cx="191" cy="132" r="2.2" fill="#ffb3c6" />
+          </g>
+
+          <!-- Names -->
+          <text class="name-tag" x="146" y="242" text-anchor="middle">Mukul</text>
+          <text class="name-tag" x="274" y="242" text-anchor="middle">Elsa</text>
+        </svg>
+      </div>
+
+      <div class="intro-caption">
+        <div class="intro-title">Flowers for <em>Elsa</em></div>
+        <p class="intro-sub">Under the same moon — until I can hand you real ones in person.</p>
+        <button type="button" class="continue-btn" id="open-note-btn">
+          <span>Open note</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: The Date #1 Card -->
+    <section class="card hidden" id="card">
+      <div id="invite-view">
+        <div class="card-top stagger-1">
+          <div class="badge">
+            <span class="dot"></span>
+            <span>Discovery Call · Completed ✓</span>
+          </div>
+          <button type="button" class="replay-btn" id="replay-btn" title="Replay bouquet animation">↺ replay</button>
+        </div>
+
+        <!-- Animated 2D -> 3D stage pipeline -->
+        <div class="stage-track stagger-1" aria-label="From video call to Date 1">
+          <span class="stage-node done">✓ Video Call</span>
+          <span class="stage-line"><span class="stage-pulse"></span></span>
+          <span class="stage-node next"><span class="next-dot"></span> Date #1</span>
+        </div>
+
+        <h1 id="headline" class="stagger-2">Loved our call, Elsa.<br />Ready to move this <em>off-screen?</em></h1>
+        <p class="subtitle stagger-3">No deck, no agenda — just Date #1.</p>
+
+        <div class="section-label stagger-4">Proposed Next Step</div>
+        <div class="options" id="options-list"></div>
+
+        <div class="signature stagger-4">— Mukul</div>
+      </div>
+
+      <div id="confirm-view" class="confirm-box hidden">
+        <div class="card-top">
+          <div class="badge">
+            <span class="dot"></span>
+            <span>Next Step · Locked In ✓</span>
+          </div>
+        </div>
+
+        <div class="seal-wrap">
+          <svg class="seal-svg" id="seal-svg" viewBox="0 0 40 40" fill="none">
+            <circle class="seal-ring" cx="20" cy="20" r="17" stroke="#f5d69b" stroke-width="1.8" fill="rgba(245, 214, 155, 0.1)" />
+            <path class="seal-check" d="M12.5 20.5 L17.8 25.5 L27.8 14.5" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h1 style="margin-bottom: 0;">Consider it <em>a deal.</em></h1>
+        </div>
+
+        <div class="chosen-pill" id="chosen-display"></div>
+
+        <p class="confirm-note" id="confirm-note">
+          Screenshot this and send it to me — and let me know when you're free this week.
+        </p>
+
+        <div class="actions-row">
+          <a id="sms-cta" class="primary-cta hidden" href="#">Send my pick to Mukul →</a>
+          <button type="button" class="ghost-btn" id="back-btn">← Pick a different vibe</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="sky-hint hidden" id="sky-hint">tap the sky to add stars</div>
+  </main>
+
+  <script>
+    // =========================================================
+    // EASY CUSTOMIZATION
+    // =========================================================
+    // Animated mini-SVGs for each Date #1 vibe
+    const ANIMATED_ICONS = {
+      coffee: `
+        <svg class="mini-svg" viewBox="0 0 24 24" fill="none">
+          <path class="steam-1" d="M8.5 7.5 Q7.5 5 9 3.5" stroke="#f5d69b" stroke-width="1.4" stroke-linecap="round" />
+          <path class="steam-2" d="M13 7.5 Q12 5 13.5 3.5" stroke="#ffb3c6" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M5 10.5 H16 V15.5 C16 18.2 13.8 20 10.5 20 C7.2 20 5 18.2 5 15.5 Z" stroke="#f5d69b" stroke-width="1.5" fill="rgba(245, 214, 155, 0.14)" stroke-linejoin="round" />
+          <path d="M16 11.8 H17.8 C19.1 11.8 20 12.7 20 14 C20 15.3 19.1 16.2 17.8 16.2 H16" stroke="#f5d69b" stroke-width="1.5" stroke-linecap="round" />
+        </svg>`,
+      drinks: `
+        <svg class="mini-svg" viewBox="0 0 24 24" fill="none">
+          <circle class="fizz-1" cx="10.5" cy="9" r="1.1" fill="#ffb3c6" />
+          <circle class="fizz-2" cx="13.8" cy="8.2" r="1" fill="#f5d69b" />
+          <circle class="fizz-3" cx="12" cy="6.8" r="0.9" fill="#fff5e1" />
+          <path d="M6 7.5 H18 L12 14.5 Z" stroke="#f5d69b" stroke-width="1.5" fill="rgba(243, 139, 168, 0.18)" stroke-linejoin="round" />
+          <path d="M12 14.5 V20 M8.5 20 H15.5" stroke="#f5d69b" stroke-width="1.5" stroke-linecap="round" />
+        </svg>`,
+      dinner: `
+        <svg class="mini-svg" viewBox="0 0 24 24" fill="none">
+          <g class="flame-glow">
+            <path d="M12 4.2 C13.8 6.8 14.4 8.6 14.4 9.9 C14.4 11.3 13.3 12.3 12 12.3 C10.7 12.3 9.6 11.3 9.6 9.9 C9.6 8.6 10.2 6.8 12 4.2 Z" fill="#f5d69b" />
+            <circle cx="12" cy="9.8" r="4.5" fill="rgba(245, 214, 155, 0.22)" />
+          </g>
+          <rect x="9.8" y="13" width="4.4" height="6.8" rx="1.2" stroke="#f5d69b" stroke-width="1.4" fill="rgba(255, 245, 225, 0.14)" />
+          <path d="M7 20 H17" stroke="#ffb3c6" stroke-width="1.4" stroke-linecap="round" />
+        </svg>`
+    };
+
+    const CONFIG = {
+      hisName: "Mukul",
+      herName: "Elsa",
+      // Optional: add Mukul's phone number (e.g. "+15551234567") for a 1-tap text button.
+      phone: "",
+      options: [
+        {
+          iconKey: "coffee",
+          emoji: "☕",
+          title: "Coffee & a walk",
+          desc: "Easy, unhurried, good conversation"
+        },
+        {
+          iconKey: "drinks",
+          emoji: "🍸",
+          title: "Drinks somewhere cozy",
+          desc: "Better lighting than a webcam"
+        },
+        {
+          iconKey: "dinner",
+          emoji: "✨",
+          title: "Dinner — your pick",
+          desc: "Dealer's choice, my treat"
+        }
+      ]
+    };
+
+    // =========================================================
+    // INTRO -> CARD TRANSITION
+    // =========================================================
+    const introScene = document.getElementById("intro-scene");
+    const openNoteBtn = document.getElementById("open-note-btn");
+    const card = document.getElementById("card");
+    const skyHint = document.getElementById("sky-hint");
+    const replayBtn = document.getElementById("replay-btn");
+    const sceneFrame = document.getElementById("scene-frame");
+
+    let petalTimers = [];
+    let ambientPetalInterval = null;
+
+    function clearPetalTimers() {
+      petalTimers.forEach((id) => clearTimeout(id));
+      petalTimers = [];
+      if (ambientPetalInterval) {
+        clearInterval(ambientPetalInterval);
+        ambientPetalInterval = null;
+      }
+    }
+
+    // Lush floating rose petals & warm sparkles timed to the bouquet handoff
+    function scheduleBouquetMagic() {
+      clearPetalTimers();
+
+      // Gentle petals as Mukul lifts the bouquet
+      petalTimers.push(setTimeout(() => {
+        if (introScene.classList.contains("hidden")) return;
+        const rect = sceneFrame.getBoundingClientRect();
+        spawnPetals(rect.left + rect.width * 0.47, rect.top + rect.height * 0.45, 8);
+      }, 1750));
+
+      // Full romantic bloom of rose petals + sparkles right when Elsa receives the bouquet
+      petalTimers.push(setTimeout(() => {
+        if (introScene.classList.contains("hidden")) return;
+        const rect = sceneFrame.getBoundingClientRect();
+        const x = rect.left + rect.width * 0.54;
+        const y = rect.top + rect.height * 0.44;
+        spawnBurst(x, y, 28, true);
+        spawnPetals(x, y, 18);
+
+        // Keep 1-2 soft petals drifting across the moonlit sky
+        ambientPetalInterval = setInterval(() => {
+          if (introScene.classList.contains("hidden")) return;
+          const r = sceneFrame.getBoundingClientRect();
+          spawnPetals(r.left + r.width * (0.35 + Math.random() * 0.3), r.top + r.height * 0.44, 2);
+        }, 1600);
+      }, 3150));
+    }
+
+    // Subtle 3D tilt + specular sheen following pointer on the glass card
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+      const rx = ((y / rect.height) - 0.5) * -5;
+      const ry = ((x / rect.width) - 0.5) * 5;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+    });
+
+    // Keep gentle petals drifting across Step 2 as well
+    let cardPetalInterval = null;
+    function startCardAmbientPetals() {
+      if (cardPetalInterval) clearInterval(cardPetalInterval);
+      cardPetalInterval = setInterval(() => {
+        if (card.classList.contains("hidden")) return;
+        spawnPetals(Math.random() * width, height * (0.2 + Math.random() * 0.5), 1);
+      }, 2200);
+    }
+
+    openNoteBtn.addEventListener("click", (e) => {
+      const cx = e.clientX || window.innerWidth / 2;
+      const cy = e.clientY || window.innerHeight / 2;
+      spawnBurst(cx, cy, 22, true);
+      spawnPetals(cx, cy, 10);
+      introScene.classList.add("exiting");
+      setTimeout(() => {
+        introScene.classList.add("hidden");
+        introScene.classList.remove("exiting");
+        card.classList.remove("hidden");
+        skyHint.classList.remove("hidden");
+        startCardAmbientPetals();
+      }, 600);
+    });
+
+    replayBtn.addEventListener("click", () => {
+      if (cardPetalInterval) {
+        clearInterval(cardPetalInterval);
+        cardPetalInterval = null;
+      }
+      card.classList.add("hidden");
+      skyHint.classList.add("hidden");
+      const svg = sceneFrame.querySelector("svg");
+      const clone = svg.cloneNode(true);
+      sceneFrame.replaceChild(clone, svg);
+      introScene.classList.remove("hidden");
+      scheduleBouquetMagic();
+    });
+
+    // =========================================================
+    // DATE #1 OPTIONS & CONFIRMATION
+    // =========================================================
+    const inviteView = document.getElementById("invite-view");
+    const confirmView = document.getElementById("confirm-view");
+    const optionsList = document.getElementById("options-list");
+    const chosenDisplay = document.getElementById("chosen-display");
+    const smsCta = document.getElementById("sms-cta");
+    const confirmNote = document.getElementById("confirm-note");
+    const backBtn = document.getElementById("back-btn");
+
+    CONFIG.options.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      const iconMarkup = ANIMATED_ICONS[opt.iconKey] || opt.emoji;
+      btn.innerHTML = `
+        <span class="option-icon">${iconMarkup}</span>
+        <span class="option-text">
+          <span class="option-title">${opt.title}</span>
+          <span class="option-desc">${opt.desc}</span>
+        </span>
+        <span class="arrow">→</span>
+      `;
+      btn.addEventListener("click", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = e.clientX || rect.left + rect.width / 2;
+        const cy = e.clientY || rect.top + rect.height / 2;
+        spawnBurst(cx, cy, 34, true);
+        spawnPetals(cx, cy, 14);
+        showConfirmation(opt);
+      });
+      optionsList.appendChild(btn);
+    });
+
+    function showConfirmation(opt) {
+      const iconMarkup = ANIMATED_ICONS[opt.iconKey] || opt.emoji;
+      chosenDisplay.innerHTML = `
+        <span class="option-icon">${iconMarkup}</span>
+        <span class="option-text">
+          <span class="option-title">${opt.title}</span>
+          <span class="option-desc">${opt.desc}</span>
+        </span>
+      `;
+
+      // Replay the self-drawing checkmark animation each time she confirms
+      const sealSvg = document.getElementById("seal-svg");
+      if (sealSvg) {
+        const clone = sealSvg.cloneNode(true);
+        sealSvg.parentNode.replaceChild(clone, sealSvg);
+      }
+
+      if (CONFIG.phone.trim()) {
+        const msg = encodeURIComponent(`Date #1 locked in: ${opt.title} ${opt.emoji} — when are you thinking?`);
+        smsCta.href = `sms:${CONFIG.phone.trim()}?&body=${msg}`;
+        smsCta.classList.remove("hidden");
+        confirmNote.textContent = "Tap below to send your pick — or just screenshot this and tell me when you're free.";
+      }
+
+      inviteView.classList.add("hidden");
+      confirmView.classList.remove("hidden");
+    }
+
+    backBtn.addEventListener("click", () => {
+      confirmView.classList.add("hidden");
+      inviteView.classList.remove("hidden");
+    });
+
+    // =========================================================
+    // LIVING NIGHT SKY: AURORA + 4-POINT STARS + METEORS + STARDUST
+    // =========================================================
+    const canvas = document.getElementById("sky");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    const ambientStars = [];
+    const sparkleStars = [];
+    const bokehOrbs = [];
+    const fireflies = [];
+    const userStars = [];
+    const ripples = [];
+    const particles = [];
+    const petals = [];
+    const shootingStars = [];
+    let tapsCount = 0;
+    let lastTrailTime = 0;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initAmbientStars();
+      initSparkleStars();
+      initBokeh();
+      initFireflies();
+    }
+
+    function initAmbientStars() {
+      ambientStars.length = 0;
+      const count = Math.min(220, Math.floor((width * height) / 4600));
+      for (let i = 0; i < count; i++) {
+        const depth = Math.random(); // 0 = far, 1 = near
+        ambientStars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: (0.35 + depth * 1.35),
+          driftX: -(0.02 + depth * 0.06),
+          driftY: (0.008 + depth * 0.025),
+          baseAlpha: 0.22 + depth * 0.62,
+          twinkleSpeed: Math.random() * 0.022 + 0.006,
+          phase: Math.random() * Math.PI * 2,
+          tint: Math.random() < 0.25 ? "gold" : (Math.random() < 0.16 ? "rose" : "cool")
+        });
+      }
+    }
+
+    // Bright 4-point hero sparkle stars
+    function initSparkleStars() {
+      sparkleStars.length = 0;
+      const count = Math.min(18, Math.max(10, Math.floor(width / 75)));
+      for (let i = 0; i < count; i++) {
+        sparkleStars.push({
+          x: Math.random() * width,
+          y: Math.random() * height * 0.72,
+          size: Math.random() * 5.5 + 4.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.0022 + 0.0012,
+          warm: Math.random() < 0.55
+        });
+      }
+    }
+
+    // Soft out-of-focus bokeh orbs for romantic depth
+    function initBokeh() {
+      bokehOrbs.length = 0;
+      for (let i = 0; i < 8; i++) {
+        bokehOrbs.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 48 + 26,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: (Math.random() - 0.5) * 0.12,
+          phase: Math.random() * Math.PI * 2,
+          rose: i % 2 === 0
+        });
+      }
+    }
+
+    function initFireflies() {
+      fireflies.length = 0;
+      const count = Math.min(24, Math.max(12, Math.floor(width / 48)));
+      for (let i = 0; i < count; i++) {
+        fireflies.push({
+          x: Math.random() * width,
+          y: height * (0.42 + Math.random() * 0.55),
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: Math.random() * 2.1 + 1.2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawFourPointStar(x, y, size, alpha, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 2.4);
+      glow.addColorStop(0, color + (alpha * 0.45) + ")");
+      glow.addColorStop(1, color + "0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(255, 252, 244, ${alpha})`;
+      ctx.beginPath();
+      const inner = size * 0.16;
+      ctx.moveTo(0, -size);
+      ctx.quadraticCurveTo(inner, -inner, size, 0);
+      ctx.quadraticCurveTo(inner, inner, 0, size);
+      ctx.quadraticCurveTo(-inner, inner, -size, 0);
+      ctx.quadraticCurveTo(-inner, -inner, 0, -size);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Soft undulating aurora ribbons across the upper sky
+    function drawAurora(now) {
+      const t = now * 0.00028;
+      const bands = [
+        { yBase: height * 0.24, amp: 34, freq: 0.0032, color1: "rgba(130, 110, 235, 0.11)", color2: "rgba(243, 139, 168, 0.075)", thick: 120, offset: 0 },
+        { yBase: height * 0.34, amp: 28, freq: 0.0026, color1: "rgba(110, 231, 183, 0.055)", color2: "rgba(245, 214, 155, 0.065)", thick: 95, offset: 2.1 }
+      ];
+
+      ctx.save();
+      for (const b of bands) {
+        const grad = ctx.createLinearGradient(0, b.yBase - b.thick, width, b.yBase + b.thick);
+        grad.addColorStop(0, "rgba(0,0,0,0)");
+        grad.addColorStop(0.28, b.color1);
+        grad.addColorStop(0.68, b.color2);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+
+        ctx.beginPath();
+        ctx.moveTo(0, b.yBase);
+        for (let x = 0; x <= width; x += 36) {
+          const y = b.yBase
+            + Math.sin(x * b.freq + t + b.offset) * b.amp
+            + Math.cos(x * b.freq * 0.55 - t * 1.3) * (b.amp * 0.45);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(width, b.yBase + b.thick);
+        for (let x = width; x >= 0; x -= 36) {
+          const y = b.yBase + b.thick
+            + Math.sin(x * b.freq + t + b.offset + 0.6) * (b.amp * 0.7);
+          ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function addUserStar(x, y) {
+      userStars.push({
+        x,
+        y,
+        r: Math.random() * 1.8 + 2.2,
+        alpha: 0,
+        targetAlpha: 0.98
+      });
+      if (userStars.length > 38) userStars.shift();
+
+      // Expanding starlight ripple
+      ripples.push({ x, y, r: 4, maxR: 46, life: 1 });
+      spawnBurst(x, y, 12, true);
+      tapsCount++;
+      if (tapsCount >= 3) {
+        skyHint.classList.add("faded");
+      }
+    }
+
+    function spawnBurst(x, y, count, includeRose) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const speed = Math.random() * 2.6 + 0.65;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * 0.016 + 0.012,
+          r: Math.random() * 2 + 0.8,
+          rose: includeRose && Math.random() < 0.5
+        });
+      }
+    }
+
+    const PETAL_COLORS = [
+      "rgba(255, 179, 198, ",
+      "rgba(243, 139, 168, ",
+      "rgba(245, 214, 155, ",
+      "rgba(255, 214, 224, "
+    ];
+
+    function spawnPetals(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        petals.push({
+          x: x + (Math.random() - 0.5) * 32,
+          y: y + (Math.random() - 0.5) * 20,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -(Math.random() * 1.3 + 0.45),
+          size: Math.random() * 5 + 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.06,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.03 + 0.02,
+          life: 1,
+          decay: Math.random() * 0.0045 + 0.0035,
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
+        });
+      }
+    }
+
+    function maybeSpawnShootingStar() {
+      if (Math.random() < 0.013 && shootingStars.length < 3) {
+        const leftToRight = Math.random() < 0.65;
+        const speed = 7 + Math.random() * 5;
+        shootingStars.push({
+          x: leftToRight ? Math.random() * width * 0.65 : width * (0.35 + Math.random() * 0.65),
+          y: Math.random() * height * 0.36,
+          vx: leftToRight ? speed : -speed,
+          vy: 2.6 + Math.random() * 2.8,
+          len: 85 + Math.random() * 75,
+          life: 1,
+          warm: Math.random() < 0.55
+        });
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      addUserStar(e.clientX, e.clientY);
+    });
+
+    // Delicate stardust trail when gliding across the sky
+    window.addEventListener("pointermove", (e) => {
+      const now = performance.now();
+      if (now - lastTrailTime < 34) return;
+      lastTrailTime = now;
+      particles.push({
+        x: e.clientX + (Math.random() - 0.5) * 6,
+        y: e.clientY + (Math.random() - 0.5) * 6,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.25 - Math.random() * 0.35,
+        life: 0.78,
+        decay: 0.026,
+        r: Math.random() * 1.6 + 0.7,
+        rose: Math.random() < 0.45
+      });
+    });
+
+    function draw(now) {
+      ctx.clearRect(0, 0, width, height);
+
+      // 0. Dreamy aurora ribbons
+      drawAurora(now);
+
+      // 0.5. Soft floating bokeh orbs
+      for (const b of bokehOrbs) {
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.x < -b.r) b.x = width + b.r;
+        if (b.x > width + b.r) b.x = -b.r;
+        if (b.y < -b.r) b.y = height + b.r;
+        if (b.y > height + b.r) b.y = -b.r;
+        const a = 0.028 + 0.02 * Math.sin(now * 0.0008 + b.phase);
+        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        g.addColorStop(0, b.rose ? `rgba(243, 139, 168, ${a})` : `rgba(245, 214, 155, ${a})`);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 1. Drifting depth-layered twinkling stars
+      for (const s of ambientStars) {
+        s.x += s.driftX;
+        s.y += s.driftY;
+        if (s.x < 0) s.x = width;
+        if (s.y > height) s.y = 0;
+
+        const twinkle = 0.55 + 0.45 * Math.sin(now * s.twinkleSpeed * 0.06 + s.phase);
+        const a = s.baseAlpha * twinkle;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.tint === "gold"
+          ? `rgba(245, 214, 155, ${a})`
+          : s.tint === "rose"
+            ? `rgba(255, 196, 214, ${a})`
+            : `rgba(228, 238, 255, ${a})`;
+        ctx.fill();
+      }
+
+      // 1.5. Bright 4-point diamond sparkle stars
+      for (const sp of sparkleStars) {
+        const pulse = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(now * sp.speed + sp.phase), 2);
+        drawFourPointStar(
+          sp.x,
+          sp.y,
+          sp.size * (0.72 + 0.38 * pulse),
+          0.35 + 0.6 * pulse,
+          sp.warm ? "rgba(245, 214, 155, " : "rgba(215, 232, 255, "
+        );
+      }
+
+      // 2. Warm drifting fireflies
+      for (const f of fireflies) {
+        f.x += f.vx + Math.sin(now * 0.001 + f.phase) * 0.22;
+        f.y += f.vy + Math.cos(now * 0.0012 + f.phase) * 0.16;
+        if (f.x < -10) f.x = width + 10;
+        if (f.x > width + 10) f.x = -10;
+        if (f.y < height * 0.36) f.vy = Math.abs(f.vy);
+        if (f.y > height + 10) f.y = height * 0.55;
+
+        const glowAlpha = 0.28 + 0.6 * (0.5 + 0.5 * Math.sin(now * 0.0028 + f.phase));
+        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 5.5);
+        g.addColorStop(0, `rgba(245, 214, 155, ${glowAlpha * 0.58})`);
+        g.addColorStop(1, "rgba(245, 214, 155, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 5.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 0.72, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 245, 215, ${glowAlpha})`;
+        ctx.fill();
+      }
+
+      // 3. Constellation lines
+      const maxDist = Math.min(195, width * 0.44);
+      for (let i = 0; i < userStars.length; i++) {
+        for (let j = i + 1; j < userStars.length; j++) {
+          const a = userStars[i];
+          const b = userStars[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < maxDist) {
+            const lineAlpha = (1 - dist / maxDist) * 0.38 * Math.min(a.alpha, b.alpha);
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(245, 214, 155, ${lineAlpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // 3.5. Expanding starlight ripples on tap
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += (rp.maxR - rp.r) * 0.08;
+        rp.life -= 0.025;
+        if (rp.life <= 0) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(245, 214, 155, ${rp.life * 0.45})`;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      }
+
+      // 4. User-placed glowing 4-point stars
+      for (const s of userStars) {
+        s.alpha += (s.targetAlpha - s.alpha) * 0.09;
+        drawFourPointStar(s.x, s.y, s.r * 2.8, s.alpha, "rgba(245, 214, 155, ");
+      }
+
+      // 5. Drifting rose petals
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.swayPhase += p.swaySpeed;
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.65;
+        p.y += p.vy;
+        p.vy += 0.008;
+        p.rot += p.vRot;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          petals.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.6, p.size * 0.8, p.size * 0.7, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.7, -p.size * 0.9, -p.size * 0.6, 0, -p.size);
+        ctx.fillStyle = p.color + (p.life * 0.85) + ")";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 6. Sparkle & stardust particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+        ctx.fillStyle = p.rose
+          ? `rgba(243, 139, 168, ${p.life * 0.9})`
+          : `rgba(245, 214, 155, ${p.life * 0.88})`;
+        ctx.fill();
+      }
+
+      // 7. Lively shooting stars with glowing head & stardust trail
+      maybeSpawnShootingStar();
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.life -= 0.017;
+
+        // Occasional tiny trailing spark
+        if (Math.random() < 0.32 && st.life > 0.25) {
+          particles.push({
+            x: st.x,
+            y: st.y,
+            vx: -st.vx * 0.08 + (Math.random() - 0.5) * 0.4,
+            vy: -st.vy * 0.08 + (Math.random() - 0.5) * 0.4,
+            life: 0.65,
+            decay: 0.032,
+            r: Math.random() * 1.3 + 0.5,
+            rose: !st.warm
+          });
+        }
+
+        if (st.life <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        const tailX = st.x - st.vx * (st.len / 11);
+        const tailY = st.y - st.vy * (st.len / 11);
+        const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 252, 240, ${st.life * 0.95})`);
+        grad.addColorStop(0.35, st.warm
+          ? `rgba(245, 214, 155, ${st.life * 0.6})`
+          : `rgba(255, 186, 208, ${st.life * 0.6})`);
+        grad.addColorStop(1, "rgba(255, 250, 235, 0)");
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        // Bright meteor head glow
+        const headGlow = ctx.createRadialGradient(st.x, st.y, 0, st.x, st.y, 8);
+        headGlow.addColorStop(0, `rgba(255, 252, 242, ${st.life * 0.95})`);
+        headGlow.addColorStop(1, "rgba(245, 214, 155, 0)");
+        ctx.fillStyle = headGlow;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    scheduleBouquetMagic();
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>
