@@ -880,6 +880,58 @@
       gap: 14px;
     }
 
+    .time-picker-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .time-picker-label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .time-pill {
+      padding: 9px 6px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .time-pill:hover {
+      background: rgba(245, 214, 155, 0.12);
+      border-color: rgba(245, 214, 155, 0.42);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .time-pill.active {
+      background: linear-gradient(135deg, rgba(245, 214, 155, 0.26), rgba(243, 139, 168, 0.18));
+      border-color: rgba(245, 214, 155, 0.78);
+      color: var(--gold);
+      font-weight: 500;
+      box-shadow: 0 0 18px rgba(245, 214, 155, 0.22);
+    }
+
+    .time-pill:active {
+      transform: scale(0.96);
+    }
+
     .stub-note {
       font-size: 13.5px;
       line-height: 1.55;
@@ -1211,7 +1263,7 @@
             </div>
             <div class="ticket-field">
               <span class="field-label">When</span>
-              <span class="field-val" style="color:var(--gold);">This Saturday · Eve</span>
+              <span class="field-val" id="ticket-when" style="color:var(--gold);">Sat · Pick a time</span>
             </div>
             <div class="ticket-field full" id="ticket-vibe"></div>
           </div>
@@ -1220,8 +1272,13 @@
         <div class="ticket-divider"><div class="ticket-dashes"></div></div>
 
         <div class="ticket-stub">
+          <div class="time-picker-block">
+            <div class="time-picker-label">✦ Pick a Saturday evening time ✦</div>
+            <div class="time-slots" id="time-slots"></div>
+          </div>
+
           <p class="stub-note" id="confirm-note">
-            Consider it a deal. Screenshot your ticket and send it to Mukul — does Saturday evening work?
+            Pick a time above, then screenshot your ticket and send it to Mukul.
           </p>
           <div class="actions-row">
             <a id="sms-cta" class="primary-cta hidden" href="#">Send ticket to Mukul →</a>
@@ -1303,12 +1360,18 @@
     const ticketWrap = document.getElementById("ticket-wrap");
     const goldenTicket = document.getElementById("golden-ticket");
     const ticketVibe = document.getElementById("ticket-vibe");
+    const ticketWhen = document.getElementById("ticket-when");
+    const timeSlotsEl = document.getElementById("time-slots");
     const skyHint = document.getElementById("sky-hint");
     const replayBtn = document.getElementById("replay-btn");
     const sceneFrame = document.getElementById("scene-frame");
     const smsCta = document.getElementById("sms-cta");
     const confirmNote = document.getElementById("confirm-note");
     const backBtn = document.getElementById("back-btn");
+
+    const TIME_SLOTS = ["6:00 PM", "7:00 PM", "8:00 PM", "Flexible"];
+    let selectedOption = null;
+    let selectedTime = "7:00 PM";
 
     let petalTimers = [];
     let ambientPetalInterval = null;
@@ -1427,7 +1490,48 @@
       constellationArena.appendChild(btn);
     });
 
+    // Build Saturday evening time-slot pills
+    function renderTimeSlots() {
+      timeSlotsEl.innerHTML = "";
+      TIME_SLOTS.forEach((slot) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "time-pill" + (slot === selectedTime ? " active" : "");
+        pill.textContent = slot;
+        pill.addEventListener("click", (e) => {
+          selectedTime = slot;
+          timeSlotsEl.querySelectorAll(".time-pill").forEach((el) => el.classList.remove("active"));
+          pill.classList.add("active");
+          const rect = pill.getBoundingClientRect();
+          spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2, 14, true);
+          updateTicketSummary();
+        });
+        timeSlotsEl.appendChild(pill);
+      });
+    }
+
+    function updateTicketSummary() {
+      ticketWhen.textContent = selectedTime === "Flexible"
+        ? "Sat Eve · Flexible"
+        : `Sat · ${selectedTime}`;
+
+      if (selectedOption && CONFIG.phone.trim()) {
+        const whenText = selectedTime === "Flexible" ? "Saturday evening (flexible)" : `Saturday at ${selectedTime}`;
+        const msg = encodeURIComponent(`Date #1 ticket confirmed for ${whenText}: ${selectedOption.title} ${selectedOption.emoji}`);
+        smsCta.href = `sms:${CONFIG.phone.trim()}?&body=${msg}`;
+        smsCta.classList.remove("hidden");
+        confirmNote.textContent = "Tap below to send your ticket — or screenshot it and send it to Mukul.";
+      } else {
+        confirmNote.textContent = selectedTime === "Flexible"
+          ? "Consider it a deal. Screenshot your ticket and send it to Mukul!"
+          : `Locked for Saturday at ${selectedTime}. Screenshot your ticket and send it to Mukul!`;
+      }
+    }
+
+    renderTimeSlots();
+
     function showTicket(opt) {
+      selectedOption = opt;
       const iconMarkup = ANIMATED_ICONS[opt.iconKey] || opt.emoji;
       ticketVibe.innerHTML = `
         <span style="display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(245,214,155,0.12);border:1px solid rgba(245,214,155,0.3);flex-shrink:0;">${iconMarkup}</span>
@@ -1437,12 +1541,7 @@
         </span>
       `;
 
-      if (CONFIG.phone.trim()) {
-        const msg = encodeURIComponent(`Date #1 ticket confirmed for Saturday evening: ${opt.title} ${opt.emoji}`);
-        smsCta.href = `sms:${CONFIG.phone.trim()}?&body=${msg}`;
-        smsCta.classList.remove("hidden");
-        confirmNote.textContent = "Tap below to send your ticket — or just screenshot it and let me know if Saturday evening works.";
-      }
+      updateTicketSummary();
 
       skyPicker.classList.add("exiting");
       setTimeout(() => {
